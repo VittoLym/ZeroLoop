@@ -1,36 +1,28 @@
 <template>
-  <div class="dot-grid min-h-screen overflow-x-hidden">
+  <div class="relative min-h-screen">
     <BgCanvas />
     <AppNav />
-    <main>
+    <main id="top" class="relative z-10">
       <HeroSection />
       <MetricsSection />
       <ServicesSection />
-      <WorkSection />
+      <WorkSection @inquire="handleProjectInquiry" />
       <StackSection />
       <AboutSection />
-      <ContactSection />
+      <ContactSection :preset-focus="selectedFocus" />
     </main>
     <AppFooter />
   </div>
 </template>
 
-<script setup>
-useHead({ htmlAttrs: { class: 'dark' } })
+<script setup lang="ts">
+const selectedFocus = ref<string>('Process Automation')
 
-// Scroll reveal con directiva v-intersection
-const { $observe } = useNuxtApp()
-
-onMounted(() => {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('active')
-        observer.unobserve(e.target)
-      }
-    })
-  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' })
-
-  document.querySelectorAll('.section-reveal').forEach(el => observer.observe(el))
-})
+const handleProjectInquiry = (focus: string) => {
+  selectedFocus.value = focus
+  const el = document.getElementById('contact')
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
 </script>

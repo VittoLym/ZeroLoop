@@ -11,25 +11,38 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#8B5CF6',
-        'primary-dark': '#6D28D9',
-        'primary-light': '#A78BFA',
-        surface: '#050505',
-        'surface-card': '#0f0f0f',
-        'surface-high': '#1a1a1a',
-        'text-primary': '#E6EDF3',
-        'text-secondary': '#8B949E',
-        border: '#30363D',
+        obsidian: '#050505',
+        surface: {
+          DEFAULT: '#0A0A0D',
+          card: '#0F0F13',
+          elevated: '#141419',
+        },
+        line: {
+          DEFAULT: 'rgba(255, 255, 255, 0.08)',
+          strong: 'rgba(255, 255, 255, 0.14)',
+        },
+        ink: {
+          DEFAULT: '#F4F4F6',
+          secondary: '#9CA3AF',
+          muted: '#7E8694',
+        },
+        accent: {
+          DEFAULT: '#8B5CF6',
+          hover: '#7C3AED',
+          deep: '#6D28D9',
+          soft: '#A78BFA',
+        },
       },
       fontFamily: {
-        sans: ['Geist', 'sans-serif'],
-        mono: ['Geist Mono', 'monospace'],
-      },
-      fontSize: {
-        display: ['clamp(40px,6vw,72px)', { lineHeight: '1.05', letterSpacing: '-0.04em', fontWeight: '700' }],
+        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       maxWidth: {
-        container: '1200px',
+        container: '1240px',
+      },
+      transitionTimingFunction: {
+        settle: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
     },
   },
