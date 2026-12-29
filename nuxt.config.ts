@@ -1,6 +1,11 @@
 export default defineNuxtConfig({
   devtools: { enabled: false },
-  nitro: { preset: 'node-server' },
+  nitro: {
+    preset: process.env.NITRO_PRESET || 'node-server',
+    prerender: {
+      routes: ['/'],
+    },
+  },
   devServer: { port: 3000, host: '0.0.0.0' },
   modules: ['@nuxtjs/tailwindcss'],
   css: ['~/assets/css/main.css'],
